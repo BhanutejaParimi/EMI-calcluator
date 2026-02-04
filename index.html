@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EMI Calculator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>EMI Calculator</h2>
+
+    <input type="number" id="principal" placeholder="Loan Amount">
+    <input type="number" id="rate" placeholder="Interest Rate (%)">
+    <input type="number" id="tenure" placeholder="Tenure (Months)">
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function calculateEMI() {
+    fetch("http://127.0.0.1:8000/calculate-emi", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            principal: document.getElementById("principal").value,
+            rate: document.getElementById("rate").value,
+            tenure: document.getElementById("tenure").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText =
+            "Monthly EMI: ₹ " + data.emi;
+    });
+}
+</script>
+
+</body>
+</html>
